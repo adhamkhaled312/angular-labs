@@ -1,12 +1,21 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ProductListComponent } from './product-list/product-list.component';
+import { CartComponent } from './cart/cart.component';
+import { Product } from './models/product.model';
+import { FooterComponent } from "./footer/footer.component";
+import { HeaderComponent } from "./header/header.component";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrl: './app.component.scss',
+  standalone: true,
+  imports: [ProductListComponent, CartComponent, FooterComponent, HeaderComponent],
 })
 export class AppComponent {
-  title = 'my-website';
+  products: Product[] = [
+    { id: 1, name: 'Laptop',      price: 1000, description: '16GB RAM, 512GB SSD' },
+    { id: 2, name: 'Phone',       price: 500,  description: '128GB, great camera' },
+    { id: 3, name: 'Headphones',  price: 150,  description: 'Noise cancelling' },
+  ];
 }

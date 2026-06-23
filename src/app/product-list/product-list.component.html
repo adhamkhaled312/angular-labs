@@ -1,0 +1,16 @@
+<div class="product-list">
+  <h2>Products</h2>
+
+  <div class="product-card" *ngFor="let product of products">
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.price | currency:'EGP':'symbol':'1.0-0' }}</p>
+    <button (click)="selectProduct(product)">View Details</button>
+    <button (click)="addToCart(product)">Add to Cart</button>
+  </div>
+
+  <div class="product-details" *ngIf="selectedProduct">
+    <h2>{{ selectedProduct.name }}</h2>
+    <p>{{ selectedProduct.description }}</p>
+    <p>{{ selectedProduct.price | currency:'EGP':'symbol':'1.0-0' }}</p>
+  </div>
+</div>
