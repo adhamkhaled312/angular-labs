@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { CartService } from '../services/cart.service';
-import { CartItem } from '../models/product.model';
+import { CartService } from '../../services/cart.service';
+import { CartItem } from '../../models/product.model';
 
 @Component({
   selector: 'app-cart',
