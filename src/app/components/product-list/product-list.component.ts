@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Product } from '../../models/product.model';
+import { Product } from '../../models/product';
 import { CartService } from '../../services/cart.service';
 
 @Component({

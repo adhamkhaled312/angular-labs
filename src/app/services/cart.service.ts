@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { CartItem, Product } from '../models/product.model';
+import { Product } from '../models/product';
+import { CartItem } from '../models/cart-item';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
