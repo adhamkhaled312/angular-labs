@@ -1,20 +1,27 @@
 <div class="cart">
-  <h2>Cart</h2>
-
-  <p class="empty-message" *ngIf="cartService.items.length === 0">Cart is empty.</p>
-
-  <div class="cart-item" *ngFor="let item of cartService.items">
-    <strong>{{ item.product.name }}</strong>
-    — {{ item.product.price | currency:'EGP':'symbol':'1.0-0' }} each
-    <br>
-    Quantity: <input type="number" [(ngModel)]="item.quantity" min="1">
-    <br>
-    Item total: {{ cartService.getItemTotal(item) | currency:'EGP':'symbol':'1.0-0' }}
+  <div class="section-heading">
+    <p class="eyebrow">Basket</p>
+    <h2>Cart</h2>
+    <p class="muted">Each product shows its count, line total, and the grand total updates automatically.</p>
   </div>
 
-  <div class="cart-summary">
-    <p>Total before discount: {{ cartService.getTotalBeforeDiscount() | currency:'EGP':'symbol':'1.0-0' }}</p>
-    <p>Discount: {{ cartService.discount }}%</p>
-    <p class="total-after">Total after discount: {{ cartService.getTotalAfterDiscount() | currency:'EGP':'symbol':'1.0-0' }}</p>
+  <p class="empty-message" *ngIf="cartService.items().length === 0">Cart is empty.</p>
+
+  <div class="cart-items" *ngIf="cartService.items().length > 0">
+    <article class="cart-item" *ngFor="let item of cartService.items()">
+      <div class="cart-item-top">
+        <strong>{{ item.product.name }}</strong>
+        <span class="line-total">{{ cartService.getItemTotal(item) | currency:'EGP':'symbol':'1.0-0' }}</span>
+      </div>
+
+      <p class="muted">Count: {{ item.quantity }}</p>
+      <p class="muted">Unit price: {{ item.product.price | currency:'EGP':'symbol':'1.0-0' }}</p>
+    </article>
+  </div>
+
+  <div class="cart-summary" *ngIf="cartService.items().length > 0">
+    <p>Total before discount: {{ cartService.totalBeforeDiscount() | currency:'EGP':'symbol':'1.0-0' }}</p>
+    <p>Discount: {{ cartService.discount() }}%</p>
+    <p class="total-after">Grand total: {{ cartService.totalAfterDiscount() | currency:'EGP':'symbol':'1.0-0' }}</p>
   </div>
 </div>

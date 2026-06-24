@@ -1,7 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, ElementRef, ViewChild, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Product } from '../../models/product';
-import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-product-list',
@@ -11,17 +10,24 @@ import { CartService } from '../../services/cart.service';
   imports: [CommonModule],
 })
 export class ProductListComponent {
-  @Input() products: Product[] = [];
+  products = input<Product[]>([]);
+  addToCart = output<Product>();
 
-  selectedProduct: Product | null = null;
-
-  constructor(private cartService: CartService) {}
+  selectedProduct = signal<Product | null>(null);
+  @ViewChild('detailsCard') detailsCard?: ElementRef<HTMLElement>;
 
   selectProduct(product: Product) {
-    this.selectedProduct = product;
+    this.selectedProduct.set(product);
+
+    setTimeout(() => {
+      this.detailsCard?.nativeElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
   }
 
-  addToCart(product: Product) {
-    this.cartService.addToCart(product);
+  handleAddToCart(product: Product) {
+    this.addToCart.emit(product);
   }
 }
