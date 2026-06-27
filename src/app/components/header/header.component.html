@@ -4,5 +4,9 @@
 	<div class="brand-copy">
 		<p class="eyebrow">Angular Lab</p>
 		<h1>My Shop</h1>
+		<nav class="nav-shell">
+			<a routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Products</a>
+			<a routerLink="/products/new" routerLinkActive="active">Add product</a>
+		</nav>
 	</div>
 </header>

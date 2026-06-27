@@ -1,5 +1,6 @@
 .header-shell {
 	display: flex;
+	justify-content: space-between;
 	align-items: center;
 	gap: 18px;
 	padding: 22px 24px;
@@ -27,6 +28,7 @@
 .brand-copy {
 	display: grid;
 	gap: 4px;
+	flex: 1;
 }
 
 .eyebrow {
@@ -51,8 +53,46 @@ h1 {
 	font-size: 0.95rem;
 }
 
+.nav-shell {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-left: auto;
+	padding-top: 6px;
+}
+
+.nav-shell a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 16px;
+	border-radius: 999px;
+	text-decoration: none;
+	font-weight: 700;
+	font-size: 0.95rem;
+	color: #0f172a;
+	background: rgba(226, 232, 240, 0.85);
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	transition: transform 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.nav-shell a:hover {
+	transform: translateY(-1px);
+	background: rgba(241, 245, 249, 1);
+	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.nav-shell a.active {
+	background: linear-gradient(135deg, #0f172a, #334155);
+	color: #fff;
+}
+
 @media (max-width: 640px) {
 	.header-shell {
+		flex-direction: column;
+		align-items: flex-start;
 		padding: 18px;
 		margin-top: 12px;
 	}
@@ -64,5 +104,11 @@ h1 {
 
 	h1 {
 		font-size: 1.45rem;
+	}
+
+	.nav-shell {
+		justify-content: flex-start;
+		margin-left: 0;
+		padding-top: 10px;
 	}
 }

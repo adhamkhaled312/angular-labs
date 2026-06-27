@@ -1,0 +1,40 @@
+<section class="page-shell">
+  <div class="section-heading">
+    <p class="eyebrow">Catalog</p>
+    <h2>Products</h2>
+    <p class="muted">Small routed catalog powered by a resolver.</p>
+  </div>
+
+  <ng-container *appShowIf="products.length; else emptyState">
+    <div class="product-grid">
+      <article
+        class="product-card"
+        appHighlightCard
+        *ngFor="let product of products; trackBy: trackById"
+        [ngClass]="{ featured: product.price > 100 }"
+        [ngStyle]="{ borderColor: product.price > 100 ? '#0f172a' : 'rgba(15, 23, 42, 0.08)' }"
+      >
+        <div class="image-wrap" *ngIf="product.image">
+          <img [src]="product.image" [alt]="product.name" [attr.loading]="'lazy'">
+        </div>
+
+        <div class="product-body">
+          <h3>{{ product.name }}</h3>
+          <p class="product-description">{{ product.description | productExcerpt:110 }}</p>
+          <p class="price">{{ product.price | currency:'EGP':'symbol':'1.0-0' }}</p>
+
+          <div class="product-actions">
+            <a [routerLink]="['/products', product.id]">View</a>
+            <a [routerLink]="['/products', product.id, 'edit']">Edit</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </ng-container>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <p>No products were loaded.</p>
+    </div>
+  </ng-template>
+</section>

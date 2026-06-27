@@ -1,0 +1,32 @@
+<section class="detail-shell" *ngIf="product as selectedProduct; else notFound">
+  <div class="detail-card" appHighlightCard [ngClass]="{ highlighted: selectedProduct.price > 100 }">
+    <div class="image-wrap" *ngIf="selectedProduct.image">
+      <img [src]="selectedProduct.image" [alt]="selectedProduct.name" [title]="selectedProduct.name" [attr.loading]="'lazy'">
+    </div>
+
+    <div class="detail-copy">
+      <p class="eyebrow">Product details</p>
+      <h2>{{ selectedProduct.name }}</h2>
+      <p>{{ selectedProduct.description | productExcerpt:220 }}</p>
+      <p class="category" *ngIf="selectedProduct.category">{{ selectedProduct.category }}</p>
+      <p class="price" [ngStyle]="{ color: selectedProduct.price > 100 ? '#7c2d12' : '#0f172a' }">
+        {{ selectedProduct.price | currency:'EGP':'symbol':'1.0-0' }}
+      </p>
+
+      <div class="actions">
+        <a [routerLink]="['/products', selectedProduct.id, 'edit']">Edit</a>
+        <a routerLink="/products">Back</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ng-template #notFound>
+  <section class="detail-shell">
+    <div class="detail-card">
+      <p class="eyebrow">Product details</p>
+      <h2>Product not found</h2>
+      <a routerLink="/products">Back to products</a>
+    </div>
+  </section>
+</ng-template>

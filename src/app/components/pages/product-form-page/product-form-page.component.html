@@ -1,0 +1,38 @@
+<section class="form-shell">
+  <div class="form-card">
+    <p class="eyebrow">{{ isEditMode ? 'Edit product' : 'Add product' }}</p>
+    <h2>{{ isEditMode ? 'Update the item' : 'Create a new item' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <label>
+        Name
+        <input type="text" formControlName="name">
+      </label>
+
+      <label>
+        Price
+        <input type="number" formControlName="price">
+      </label>
+
+      <label>
+        Category
+        <input type="text" formControlName="category">
+      </label>
+
+      <label>
+        Image URL
+        <input type="text" formControlName="image">
+      </label>
+
+      <label>
+        Description
+        <textarea rows="5" formControlName="description"></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="submit">Save</button>
+        <a routerLink="/products">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>

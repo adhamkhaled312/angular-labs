@@ -1,24 +1,9 @@
 <app-header></app-header>
-<div class="app-layout">
-  <section class="hero">
-    <div class="hero-stats">
-      <div>
-        <span class="stat-value">{{ productCount() }}</span>
-        <span class="stat-label">Products</span>
-      </div>
-      <div>
-        <span class="stat-value">{{ cartService.items().length }}</span>
-        <span class="stat-label">Cart Items</span>
-      </div>
-    </div>
-  </section>
-
-  <p class="loading" *ngIf="loading()">Loading products...</p>
-  <p class="error" *ngIf="error()">{{ error() }}</p>
-
-  <div class="content">
-    <app-product-list [products]="products()" (addToCart)="onAddToCart($event)"></app-product-list>
-    <app-cart></app-cart>
-  </div>
+<div class="loading-bar" *ngIf="loading()">
+  <span class="spinner"></span>
+  <span>Loading page...</span>
 </div>
+<main class="app-layout">
+  <router-outlet></router-outlet>
+</main>
 <app-footer></app-footer>

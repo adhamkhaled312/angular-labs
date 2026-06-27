@@ -1,32 +1,46 @@
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import {
+  NavigationCancel,
+  NavigationEnd,
+  NavigationError,
+  NavigationStart,
+  ResolveEnd,
+  ResolveStart,
+  Router,
+  RouterOutlet
+} from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
-import { ProductListComponent } from './components/product-list/product-list.component';
-import { CartComponent } from './components/cart/cart.component';
-import { Product } from './models/product';
-import { FooterComponent } from "./components/footer/footer.component";
-import { HeaderComponent } from "./components/header/header.component";
-import { ProductService } from './services/product.service';
-import { CartService } from './services/cart.service';
+import { FooterComponent } from './components/footer/footer.component';
+import { HeaderComponent } from './components/header/header.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   standalone: true,
-  imports: [CommonModule, ProductListComponent, CartComponent, FooterComponent, HeaderComponent],
+  imports: [CommonModule, RouterOutlet, FooterComponent, HeaderComponent],
 })
 export class AppComponent {
-  title = 'my-website';
+  readonly loading = signal(false);
 
-  private readonly productService = inject(ProductService);
-  readonly cartService = inject(CartService);
+  constructor() {
+    const router = inject(Router);
+    const destroyRef = inject(DestroyRef);
 
-  readonly products = this.productService.products;
-  readonly productCount = this.productService.productCount;
-  readonly loading = this.productService.loading;
-  readonly error = this.productService.error;
+    router.events.pipe(takeUntilDestroyed(destroyRef)).subscribe(event => {
+      if (event instanceof NavigationStart || event instanceof ResolveStart) {
+        this.loading.set(true);
+      }
 
-  onAddToCart(product: Product): void {
-    this.cartService.addToCart(product);
+      if (
+        event instanceof NavigationEnd ||
+        event instanceof NavigationCancel ||
+        event instanceof NavigationError ||
+        event instanceof ResolveEnd
+      ) {
+        this.loading.set(false);
+      }
+    });
   }
 }

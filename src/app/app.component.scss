@@ -1,74 +1,30 @@
 .app-layout {
   max-width: 1540px;
   margin: 0 auto;
-  padding: 28px 16px 48px;
+  padding: 24px 16px 48px;
 }
 
-.hero {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  align-items: end;
-  margin-bottom: 28px;
-}
-
-.hero-stats {
-  display: flex;
-  gap: 16px;
-}
-
-.hero-stats div {
-  min-width: 120px;
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-}
-
-.stat-value {
-  display: block;
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
-.stat-label {
-  font-size: 0.85rem;
-  color: #64748b;
-}
-
-.lead,
-.loading,
-.error {
-  margin: 0;
-}
-
-.loading {
-  margin-bottom: 16px;
+.loading-bar {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 12px 16px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: #0f172a;
 }
 
-.error {
-  margin-bottom: 16px;
-  color: #b42318;
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 23, 42, 0.2);
+  border-top-color: #0f172a;
+  animation: spin 0.8s linear infinite;
 }
 
-.content {
-  display: grid;
-  grid-template-columns: minmax(0, 2.2fr) minmax(340px, 420px);
-  gap: 28px;
-  align-items: start;
-}
-
-@media (max-width: 960px) {
-  .hero,
-  .content {
-    grid-template-columns: 1fr;
-    display: grid;
-  }
-
-  .hero-stats {
-    justify-content: flex-start;
-    flex-wrap: wrap;
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
