@@ -33,6 +33,11 @@ export class ProductFormPageComponent {
     return !!this.currentProduct;
   }
 
+  isFieldInvalid(fieldName: string): boolean {
+    const control = this.form.get(fieldName);
+    return !!control && control.invalid && (control.touched || control.dirty);
+  }
+
   save(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -41,5 +46,20 @@ export class ProductFormPageComponent {
 
     const savedProduct = this.productService.upsertProduct(this.form.getRawValue() as Product);
     this.router.navigate(['/products', savedProduct.id]);
+  }
+
+  delete(): void {
+    if (!this.currentProduct) {
+      return;
+    }
+
+    const shouldDelete = confirm('Delete this product?');
+
+    if (!shouldDelete) {
+      return;
+    }
+
+    this.productService.deleteProduct(this.currentProduct.id);
+    this.router.navigate(['/products']);
   }
 }

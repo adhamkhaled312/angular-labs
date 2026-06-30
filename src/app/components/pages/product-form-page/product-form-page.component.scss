@@ -34,6 +34,18 @@ label {
   font-weight: 600;
 }
 
+.field-error {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.form-hint {
+  margin: 0;
+  color: #b45309;
+  font-weight: 600;
+}
+
 input,
 textarea {
   border-radius: 14px;
@@ -61,6 +73,10 @@ button,
 button {
   background: #0f172a;
   color: #fff;
+}
+
+button.destructive {
+  background: #b91c1c;
 }
 
 .actions a {

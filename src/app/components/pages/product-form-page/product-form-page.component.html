@@ -7,11 +7,13 @@
       <label>
         Name
         <input type="text" formControlName="name">
+        <small class="field-error" *ngIf="isFieldInvalid('name')">Name is required and must be at least 3 characters.</small>
       </label>
 
       <label>
         Price
         <input type="number" formControlName="price">
+        <small class="field-error" *ngIf="isFieldInvalid('price')">Price is required and must be at least 1.</small>
       </label>
 
       <label>
@@ -27,10 +29,14 @@
       <label>
         Description
         <textarea rows="5" formControlName="description"></textarea>
+        <small class="field-error" *ngIf="isFieldInvalid('description')">Description is required and must be at least 10 characters.</small>
       </label>
+
+      <p class="form-hint" *ngIf="form.invalid && form.touched">Please fill the required fields before saving.</p>
 
       <div class="actions">
         <button type="submit">Save</button>
+        <button *ngIf="isEditMode" type="button" class="destructive" (click)="delete()">Delete</button>
         <a routerLink="/products">Cancel</a>
       </div>
     </form>

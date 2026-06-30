@@ -74,6 +74,12 @@ export class ProductService {
     return savedProduct;
   }
 
+  deleteProduct(productId: number): void {
+    this.products.update(currentProducts =>
+      currentProducts.filter(product => product.id !== productId)
+    );
+  }
+
   private getNextProductId(): number {
     return this.products().reduce((maxId, product) => Math.max(maxId, product.id), 0) + 1;
   }
